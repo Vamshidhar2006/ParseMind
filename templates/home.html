@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block title %}
+ParseMind | Theory of Computation Platform
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="hero-badge">
+            🚀 Interactive Learning Platform
+        </span>
+
+        <h1>
+
+            Theory of Computation,
+            <span>Reimagined.</span>
+
+        </h1>
+
+        <p>
+
+            Build automata, visualize compiler algorithms,
+            analyze grammars and master concepts through
+            interactive simulations powered by AI-assisted
+            explanations.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/simulator" class="btn btn-primary">
+
+                Explore Modules
+
+            </a>
+
+            <a href="/about" class="btn btn-outline">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right">
+
+        <div class="preview-window">
+
+            <div class="window-header">
+
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+
+            </div>
+
+<pre>
+States      : q0 q1 q2
+
+Alphabet    : {0,1}
+
+Start State : q0
+
+Final State : q2
+
+Input String : 0101
+
+Status       : ✅ Accepted
+</pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <h2>15+</h2>
+
+        <p>Interactive Modules</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>100%</h2>
+
+        <p>Visual Learning</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>AI</h2>
+
+        <p>Learning Assistant</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>Graphviz</h2>
+
+        <p>State Visualizations</p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="section-title">
+
+        <h2>Everything You Need</h2>
+
+        <p>
+
+            One platform to study Theory of Computation
+            and Compiler Design interactively.
+
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="/simulator" class="feature-card">
+
+            <i class="fa-solid fa-circle-nodes"></i>
+
+            <h3>Finite Automata</h3>
+
+            <p>
+
+                Build DFA, NFA and ε-NFA with interactive
+                simulations and execution traces.
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/converter" class="feature-card">
+
+            <i class="fa-solid fa-shuffle"></i>
+
+            <h3>Conversions</h3>
+
+            <p>
+
+                Regex → NFA,
+                NFA → DFA,
+                DFA Minimization and more.
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/grammar" class="feature-card">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <h3>Grammar Analysis</h3>
+
+            <p>
+
+                FIRST,
+                FOLLOW,
+                LL(1),
+                Left Recursion and
+                Left Factoring.
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/parser" class="feature-card">
+
+            <i class="fa-solid fa-code"></i>
+
+            <h3>Compiler Lab</h3>
+
+            <p>
+
+                Lexical Analysis,
+                Syntax Analysis,
+                Parse Trees and
+                Compiler Pipeline.
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/practice" class="feature-card">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h3>AI Assistant</h3>
+
+            <p>
+
+                Learn difficult concepts using
+                AI-generated explanations
+                built on top of algorithmic results.
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/about" class="feature-card">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <h3>About ParseMind</h3>
+
+            <p>
+
+                Discover the vision,
+                roadmap,
+                technologies and
+                future of ParseMind.
+
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+
+        Ready to Master Theory of Computation?
+
+    </h2>
+
+    <p>
+
+        Start exploring simulations and visualizations
+        built for students and educators.
+
+    </p>
+
+    <a href="/simulator" class="btn btn-primary">
+
+        Launch ParseMind
+
+    </a>
+
+</section>
+
+{% endblock %}

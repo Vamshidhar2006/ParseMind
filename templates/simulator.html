@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}
+Finite Automata | ParseMind
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h1>Finite Automata Laboratory</h1>
+
+    <p>
+        Build, simulate and visualize finite automata with interactive tools.
+        Every simulation is accompanied by step-by-step execution and AI-powered explanations.
+    </p>
+
+</section>
+
+
+<section class="dashboard">
+
+    <a href="/dfa" class="dashboard-card">
+
+    <div class="icon">🔵</div>
+
+    <h2>DFA Simulator</h2>
+
+    <p>
+        Create deterministic finite automata and test strings with complete execution traces.
+    </p>
+
+    <span>Launch →</span>
+
+</a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🟢</div>
+
+        <h2>NFA Simulator</h2>
+
+        <p>
+            Simulate nondeterministic automata while exploring multiple state transitions visually.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🟣</div>
+
+        <h2>ε-NFA Simulator</h2>
+
+        <p>
+            Understand epsilon transitions and epsilon closures with animated execution.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🟠</div>
+
+        <h2>NFA → DFA Converter</h2>
+
+        <p>
+            Convert NFAs into equivalent DFAs using the subset construction algorithm.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🟡</div>
+
+        <h2>DFA Minimization</h2>
+
+        <p>
+            Reduce states using partition refinement while observing each intermediate step.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🔴</div>
+
+        <h2>Regex → NFA</h2>
+
+        <p>
+            Convert regular expressions into finite automata using Thompson's Construction.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}
+DFA Simulator | ParseMind
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h1>DFA Simulator</h1>
+
+    <p>
+
+        Simulate deterministic finite automata,
+        visualize transitions,
+        and verify whether a string is accepted.
+
+    </p>
+
+</section>
+
+
+<section class="dashboard">
+
+<form method="POST" class="dashboard-card">
+
+<h2>Input DFA</h2>
+
+<label>States</label>
+
+<input
+type="text"
+name="states"
+placeholder="q0,q1,q2"
+required>
+
+<br><br>
+
+<label>Alphabet</label>
+
+<input
+type="text"
+name="alphabet"
+placeholder="0,1"
+required>
+
+<br><br>
+
+<label>Start State</label>
+
+<input
+type="text"
+name="start"
+placeholder="q0"
+required>
+
+<br><br>
+
+<label>Final States</label>
+
+<input
+type="text"
+name="final"
+placeholder="q2"
+required>
+
+<br><br>
+
+<label>Transitions</label>
+
+<textarea
+name="transitions"
+rows="8"
+placeholder="q0,0=q1
+q0,1=q0
+q1,0=q2
+q1,1=q1"
+required></textarea>
+
+<br><br>
+
+<label>Input String</label>
+
+<input
+type="text"
+name="string"
+placeholder="01010"
+required>
+
+<br><br>
+
+<button class="btn btn-primary">
+
+Simulate
+
+</button>
+
+</form>
+
+<div class="dashboard-card">
+
+<h2>Simulation Result</h2>
+
+{% if result %}
+
+<h3>{{ result }}</h3>
+
+<p>
+<strong>Transition Path:</strong>
+</p>
+
+<p>
+{{ path }}
+</p>
+
+{% else %}
+
+<p>
+Run the simulator to see the result.
+</p>
+
+{% endif %}
+</div>
+
+</section>
+
+{% endblock %}

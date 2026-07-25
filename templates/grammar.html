@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}
+Grammar Analysis | ParseMind
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h1>Grammar Analysis Laboratory</h1>
+
+    <p>
+        Analyze context-free grammars using interactive tools. Generate FIRST and
+        FOLLOW sets, eliminate left recursion, perform left factoring, and build
+        LL(1) parsing tables with detailed step-by-step explanations.
+    </p>
+
+</section>
+
+<section class="dashboard">
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">📘</div>
+
+        <h2>FIRST Set Generator</h2>
+
+        <p>
+            Compute FIRST sets for every non-terminal and understand each derivation.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">📗</div>
+
+        <h2>FOLLOW Set Generator</h2>
+
+        <p>
+            Generate FOLLOW sets using grammar rules with complete execution traces.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">♻️</div>
+
+        <h2>Left Recursion Removal</h2>
+
+        <p>
+            Detect and eliminate direct and indirect left recursion automatically.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🧩</div>
+
+        <h2>Left Factoring</h2>
+
+        <p>
+            Simplify grammars by extracting common prefixes into new productions.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">📋</div>
+
+        <h2>LL(1) Parsing Table</h2>
+
+        <p>
+            Construct predictive parsing tables from FIRST and FOLLOW sets.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🌳</div>
+
+        <h2>Predictive Parser</h2>
+
+        <p>
+            Parse input strings step by step while visualizing the parser stack.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+</section>
+
+{% endblock %}

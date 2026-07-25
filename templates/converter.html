@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+Automata Conversions | ParseMind
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h1>Automata Conversion Center</h1>
+
+    <p>
+        Convert between different automata and regular expressions using
+        well-known algorithms. Every conversion is presented step by step,
+        helping you understand both the process and the final result.
+    </p>
+
+</section>
+
+<section class="dashboard">
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🔄</div>
+
+        <h2>NFA → DFA</h2>
+
+        <p>
+            Convert nondeterministic finite automata into deterministic finite
+            automata using the subset construction algorithm.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🧩</div>
+
+        <h2>Regex → NFA</h2>
+
+        <p>
+            Construct finite automata from regular expressions using Thompson's
+            Construction with graphical visualization.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">⚡</div>
+
+        <h2>DFA Minimization</h2>
+
+        <p>
+            Minimize deterministic finite automata using partition refinement
+            while observing each iteration.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🔍</div>
+
+        <h2>ε-NFA → NFA</h2>
+
+        <p>
+            Remove epsilon transitions by computing ε-closures and generating
+            an equivalent NFA.
+        </p>
+
+        <span>Launch →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">📊</div>
+
+        <h2>Conversion Visualizer</h2>
+
+        <p>
+            Compare the original automaton and the converted automaton side by
+            side using interactive Graphviz diagrams.
+        </p>
+
+        <span>Open →</span>
+
+    </a>
+
+
+    <a href="#" class="dashboard-card">
+
+        <div class="icon">🧠</div>
+
+        <h2>AI Explanation</h2>
+
+        <p>
+            Understand every conversion step with AI-generated explanations that
+            complement the actual algorithmic output.
+        </p>
+
+        <span>Explore →</span>
+
+    </a>
+
+</section>
+
+{% endblock %}

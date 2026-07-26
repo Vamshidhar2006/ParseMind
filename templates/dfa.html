@@ -1,31 +1,91 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block title %}
-DFA Simulator | ParseMind
-{% endblock %}
+<head>
 
-{% block content %}
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<section class="page-header">
+    <title>ParseMind | DFA Simulator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ===========================
+     Animated Background
+=========================== -->
+
+<div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- ===========================
+     Navbar
+=========================== -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <a href="/">ParseMind</a>
+        </div>
+
+        <ul class="nav-menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/simulator">Automata</a></li>
+            <li><a href="/converter">Conversions</a></li>
+            <li><a href="/grammar">Grammar</a></li>
+            <li><a href="/parser">Compiler</a></li>
+            <li><a href="/practice">AI Assistant</a></li>
+            <li><a href="/about">About</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<!-- ===========================
+     Main
+=========================== -->
+
+<main>
+
+<div class="page-header">
 
     <h1>DFA Simulator</h1>
 
     <p>
-
-        Simulate deterministic finite automata,
-        visualize transitions,
-        and verify whether a string is accepted.
-
+        Build your DFA once, test unlimited strings,
+        visualize transitions and learn interactively.
     </p>
 
-</section>
+</div>
 
+<div class="container">
 
-<section class="dashboard">
+<!-- ===================================
+        LEFT PANEL
+==================================== -->
 
-<form method="POST" class="dashboard-card">
+<div class="left-panel">
 
-<h2>Input DFA</h2>
+<h2>Build DFA</h2>
+
+<form method="POST">
+
+<input type="hidden"
+       name="action"
+       value="build">
 
 <label>States</label>
 
@@ -33,9 +93,9 @@ DFA Simulator | ParseMind
 type="text"
 name="states"
 placeholder="q0,q1,q2"
+value="{{ dfa.states|join(',') if dfa else '' }}"
+{% if dfa %}readonly{% endif %}
 required>
-
-<br><br>
 
 <label>Alphabet</label>
 
@@ -43,9 +103,9 @@ required>
 type="text"
 name="alphabet"
 placeholder="0,1"
+value="{{ dfa.alphabet|join(',') if dfa else '' }}"
+{% if dfa %}readonly{% endif %}
 required>
-
-<br><br>
 
 <label>Start State</label>
 
@@ -53,9 +113,9 @@ required>
 type="text"
 name="start"
 placeholder="q0"
+value="{{ dfa.start if dfa else '' }}"
+{% if dfa %}readonly{% endif %}
 required>
-
-<br><br>
 
 <label>Final States</label>
 
@@ -63,66 +123,215 @@ required>
 type="text"
 name="final"
 placeholder="q2"
+value="{{ dfa.final|join(',') if dfa else '' }}"
+{% if dfa %}readonly{% endif %}
 required>
-
-<br><br>
 
 <label>Transitions</label>
 
 <textarea
 name="transitions"
 rows="8"
-placeholder="q0,0=q1
-q0,1=q0
-q1,0=q2
-q1,1=q1"
-required></textarea>
+{% if dfa %}readonly{% endif %}
+required>{% if dfa %}{{ dfa.transition_text }}{% endif %}</textarea>
 
-<br><br>
+{% if not dfa %}
+
+<button
+class="btn btn-primary"
+type="submit">
+
+Build DFA
+
+</button>
+
+{% endif %}
+
+</form>
+
+{% if dfa %}
+
+<form
+method="POST"
+action="{{ url_for('reset_dfa') }}">
+
+<button
+class="btn btn-danger"
+type="submit">
+
+Reset DFA
+
+</button>
+
+</form>
+
+<hr>
+
+<h2>Test Strings</h2>
+
+<form method="POST">
+
+<input
+type="hidden"
+name="action"
+value="test">
 
 <label>Input String</label>
 
 <input
 type="text"
 name="string"
-placeholder="01010"
+placeholder="001101"
 required>
 
-<br><br>
+<button
+class="btn btn-success"
+type="submit">
 
-<button class="btn btn-primary">
-
-Simulate
+Test String
 
 </button>
 
 </form>
 
-<div class="dashboard-card">
+{% endif %}
+
+</div>
+
+<!-- ===================================
+        RIGHT PANEL
+==================================== -->
+
+<div class="right-panel">
 
 <h2>Simulation Result</h2>
 
 {% if result %}
 
+<div class="result-card">
+
 <h3>{{ result }}</h3>
 
+{% if path %}
+
 <p>
-<strong>Transition Path:</strong>
+
+<strong>Transition Path</strong>
+
 </p>
 
 <p>
-{{ path }}
-</p>
 
-{% else %}
+{{ path|join(" → ") }}
 
-<p>
-Run the simulator to see the result.
 </p>
 
 {% endif %}
+
 </div>
 
-</section>
+{% endif %}
 
-{% endblock %}
+{% if image_path %}
+
+<hr>
+
+<h2>DFA Graph</h2>
+
+<img
+src="{{ url_for('static', filename='images/dfa.png') }}?v={{ range(1,999999)|random }}"
+alt="DFA Graph"
+class="graph-image">
+
+{% endif %}
+<!-- ===================================
+        HISTORY
+==================================== -->
+
+{% if history %}
+
+<hr>
+
+<h2>Test History</h2>
+
+<table class="history-table">
+
+    <thead>
+
+        <tr>
+
+            <th>String</th>
+            <th>Status</th>
+            <th>Transition Path</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for item in history %}
+
+        <tr>
+
+            <td>{{ item.string }}</td>
+
+            <td>
+
+                {% if item.accepted %}
+
+                    <span class="accepted">
+
+                        ✅ Accepted
+
+                    </span>
+
+                {% else %}
+
+                    <span class="rejected">
+
+                        ❌ Rejected
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ item.path }}</td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</main>
+
+<!-- ===================================
+        FOOTER
+==================================== -->
+
+<footer>
+
+<hr>
+
+<div class="copyright">
+
+    © 2026 ParseMind • Built for Theory of Computation Learning
+
+</div>
+
+</footer>
+
+</body>
+
+</html>

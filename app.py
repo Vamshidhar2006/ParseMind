@@ -1,156 +1,166 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session, redirect, url_for
 from algorithms.dfa import parse_transitions, simulate_dfa
+from graphviz_utils.renderer import GraphRenderer
+import os
+import secrets
 
 app = Flask(__name__)
+app.secret_key = secrets.token_hex(16)
 
-# ===========================
-# HOME
-# ===========================
+renderer = GraphRenderer()
 
 @app.route("/")
 def home():
     return render_template("home.html")
 
-
-# ===========================
-# AUTOMATA
-# ===========================
-
 @app.route("/simulator")
 def simulator():
     return render_template("simulator.html")
-
 
 @app.route("/converter")
 def converter():
     return render_template("converter.html")
 
-
-# ===========================
-# GRAMMAR
-# ===========================
-
 @app.route("/grammar")
 def grammar():
     return render_template("grammar.html")
-
-
-# ===========================
-# COMPILER
-# ===========================
 
 @app.route("/parser")
 def parser():
     return render_template("parser.html")
 
-
-# ===========================
-# AI ASSISTANT
-# ===========================
-
 @app.route("/practice")
 def practice():
     return render_template("practice.html")
-
-
-# ===========================
-# ABOUT
-# ===========================
 
 @app.route("/about")
 def about():
     return render_template("about.html")
 
+@app.route("/dfa/reset", methods=["POST"])
+def reset_dfa():
+    session.pop("dfa_data", None)
+    session.pop("history", None)
 
-# ===========================
-# DFA MODULE
-# ===========================
+    image = os.path.join("static", "images", "dfa.png")
+    if os.path.exists(image):
+        try:
+            os.remove(image)
+        except Exception:
+            pass
+
+    return redirect(url_for("dfa"))
+
 @app.route("/dfa", methods=["GET", "POST"])
 def dfa():
+    dfa_data = session.get("dfa_data")
+    history = session.get("history", [])
 
     result = None
     path = None
+    image_path = None
 
-    if request.method == "POST":
+    if request.method == "POST" and request.form.get("action") == "build":
 
-        states = request.form["states"].split(",")
-
-        alphabet = request.form["alphabet"].split(",")
-
+        states = [x.strip() for x in request.form["states"].split(",") if x.strip()]
+        alphabet = [x.strip() for x in request.form["alphabet"].split(",") if x.strip()]
         start = request.form["start"].strip()
-
-        final = request.form["final"].split(",")
-
+        final = [x.strip() for x in request.form["final"].split(",") if x.strip()]
         transition_text = request.form["transitions"]
-
-        input_string = request.form["string"]
 
         transitions = parse_transitions(transition_text)
 
-        accepted, path, result = simulate_dfa(
+        image_path = renderer.render_dfa(
             states,
-            alphabet,
             start,
             final,
-            transitions,
-            input_string
+            transitions
         )
+
+        # Store only JSON-serializable data
+        session["dfa_data"] = {
+            "states": states,
+            "alphabet": alphabet,
+            "start": start,
+            "final": final,
+            "transition_text": transition_text
+        }
+
+        session["history"] = []
+        dfa_data = session["dfa_data"]
+        history = []
+
+    elif request.method == "POST" and request.form.get("action") == "test":
+
+        dfa_data = session.get("dfa_data")
+
+        if dfa_data:
+            string = request.form["string"].strip()
+
+            transitions = parse_transitions(
+                dfa_data["transition_text"]
+            )
+
+            accepted, path, result = simulate_dfa(
+                dfa_data["states"],
+                dfa_data["alphabet"],
+                dfa_data["start"],
+                dfa_data["final"],
+                transitions,
+                string
+            )
+
+            history.append({
+                "string": string,
+                "result": result,
+                "accepted": accepted,
+                "path": " → ".join(path)
+            })
+
+            session["history"] = history
+
+            image_path = renderer.render_dfa(
+                dfa_data["states"],
+                dfa_data["start"],
+                dfa_data["final"],
+                transitions
+            )
+
+    elif dfa_data:
+        image_path = "static/images/dfa.png"
 
     return render_template(
         "dfa.html",
+        dfa=dfa_data,
         result=result,
-        path=path
+        path=path,
+        history=history,
+        image_path=image_path
     )
-
-# ===========================
-# NFA MODULE
-# ===========================
 
 @app.route("/nfa")
 def nfa():
     return "<h1>NFA Simulator Coming Soon</h1>"
 
-
-# ===========================
-# ε-NFA MODULE
-# ===========================
-
 @app.route("/epsilon-nfa")
 def epsilon_nfa():
-    return "<h1>Epsilon-NFA Simulator Coming Soon</h1>"
-
-
-# ===========================
-# REGEX MODULE
-# ===========================
+    return "<h1>Epsilon NFA Coming Soon</h1>"
 
 @app.route("/regex")
 def regex():
     return "<h1>Regex → NFA Coming Soon</h1>"
 
-
-# ===========================
-# FIRST & FOLLOW
-# ===========================
-
 @app.route("/first")
 def first():
     return "<h1>FIRST Set Generator Coming Soon</h1>"
-
 
 @app.route("/follow")
 def follow():
     return "<h1>FOLLOW Set Generator Coming Soon</h1>"
 
-
-# ===========================
-# LEXER
-# ===========================
-
 @app.route("/lexer")
 def lexer():
     return "<h1>Lexical Analyzer Coming Soon</h1>"
-
 
 if __name__ == "__main__":
     app.run(debug=True)

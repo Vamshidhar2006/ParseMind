@@ -1,5 +1,3 @@
-# graphviz_utils/renderer.py
-
 from graphviz import Digraph
 import os
 
@@ -15,21 +13,17 @@ class GraphRenderer:
         output_path="static/images/dfa"
     ):
         """
-        Generates a professional DFA graph.
+        Generates DFA/NFA graph.
 
-        Features
-        --------
-        ✔ Left-to-right layout
-        ✔ Green start state
-        ✔ Double circle final states
-        ✔ Curved edges
-        ✔ Rounded nodes
-        ✔ Better spacing
-        ✔ High quality PNG
+        Supports:
+        ✔ DFA
+        ✔ NFA
+        ✔ Multiple transitions
+        ✔ Professional styling
         """
 
         dot = Digraph(
-            "DFA",
+            "Automata",
             format="png"
         )
 
@@ -79,15 +73,8 @@ class GraphRenderer:
         # START ARROW
         # ==================================================
 
-        dot.node(
-            "",
-            shape="none"
-        )
-
-        dot.edge(
-            "",
-            start_state
-        )
+        dot.node("", shape="none")
+        dot.edge("", start_state)
 
         # ==================================================
         # STATES
@@ -123,25 +110,39 @@ class GraphRenderer:
                 )
 
         # ==================================================
-        # MERGE MULTIPLE LABELS
-        # Example:
-        # q0 -> q1
-        # 0
-        # 1
-        # becomes
-        # 0,1
+        # MERGE LABELS
+        # Works for BOTH DFA and NFA
         # ==================================================
 
         merged_edges = {}
 
-        for (current, symbol), nxt in transitions.items():
+        for (current, symbol), destination in transitions.items():
 
-            key = (current, nxt)
+            # -------------------------
+            # DFA
+            # -------------------------
+            if isinstance(destination, str):
 
-            if key not in merged_edges:
-                merged_edges[key] = []
+                key = (current, destination)
 
-            merged_edges[key].append(symbol)
+                if key not in merged_edges:
+                    merged_edges[key] = []
+
+                merged_edges[key].append(symbol)
+
+            # -------------------------
+            # NFA
+            # -------------------------
+            else:
+
+                for nxt in destination:
+
+                    key = (current, nxt)
+
+                    if key not in merged_edges:
+                        merged_edges[key] = []
+
+                    merged_edges[key].append(symbol)
 
         # ==================================================
         # DRAW EDGES
@@ -152,7 +153,7 @@ class GraphRenderer:
             dot.edge(
                 current,
                 nxt,
-                label=",".join(labels)
+                label=",".join(sorted(labels))
             )
 
         # ==================================================
@@ -165,7 +166,7 @@ class GraphRenderer:
         )
 
         # ==================================================
-        # RENDER GRAPH
+        # RENDER
         # ==================================================
 
         dot.render(

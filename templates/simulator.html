@@ -17,25 +17,28 @@ Finite Automata | ParseMind
 
 </section>
 
-
 <section class="dashboard">
 
-    <a href="/dfa" class="dashboard-card">
+    <!-- DFA -->
 
-    <div class="icon">🔵</div>
+    <a href="{{ url_for('dfa') }}" class="dashboard-card">
 
-    <h2>DFA Simulator</h2>
+        <div class="icon">🔵</div>
 
-    <p>
-        Create deterministic finite automata and test strings with complete execution traces.
-    </p>
+        <h2>DFA Simulator</h2>
 
-    <span>Launch →</span>
+        <p>
+            Create deterministic finite automata and test strings with complete execution traces.
+        </p>
 
-</a>
+        <span>Launch →</span>
+
+    </a>
 
 
-    <a href="#" class="dashboard-card">
+    <!-- NFA -->
+
+    <a href="{{ url_for('nfa') }}" class="dashboard-card">
 
         <div class="icon">🟢</div>
 
@@ -50,7 +53,9 @@ Finite Automata | ParseMind
     </a>
 
 
-    <a href="#" class="dashboard-card">
+    <!-- ε-NFA -->
+
+    <a href="{{ url_for('epsilon_nfa') }}" class="dashboard-card">
 
         <div class="icon">🟣</div>
 
@@ -65,6 +70,8 @@ Finite Automata | ParseMind
     </a>
 
 
+    <!-- NFA TO DFA -->
+
     <a href="#" class="dashboard-card">
 
         <div class="icon">🟠</div>
@@ -75,10 +82,12 @@ Finite Automata | ParseMind
             Convert NFAs into equivalent DFAs using the subset construction algorithm.
         </p>
 
-        <span>Open →</span>
+        <span>Coming Soon</span>
 
     </a>
 
+
+    <!-- DFA MINIMIZATION -->
 
     <a href="#" class="dashboard-card">
 
@@ -90,12 +99,14 @@ Finite Automata | ParseMind
             Reduce states using partition refinement while observing each intermediate step.
         </p>
 
-        <span>Open →</span>
+        <span>Coming Soon</span>
 
     </a>
 
 
-    <a href="#" class="dashboard-card">
+    <!-- REGEX -->
+
+    <a href="{{ url_for('regex') }}" class="dashboard-card">
 
         <div class="icon">🔴</div>
 
@@ -105,10 +116,9 @@ Finite Automata | ParseMind
             Convert regular expressions into finite automata using Thompson's Construction.
         </p>
 
-        <span>Open →</span>
+        <span>Launch →</span>
 
     </a>
 
 </section>
-
 {% endblock %}
